@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Typenetics · Typing &amp; Code Practice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="type.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" data-nav="home" aria-label="Go to home">
+    <span class="brand-mark">⌨</span>
+    <span class="brand-text">Typenetics</span>
+  </button>
+  <nav class="topnav">
+    <button class="nav-btn" data-nav="home">Home</button>
+    <button class="nav-btn" data-nav="progress">Progress</button>
+  </nav>
+</header>
+
+<main id="app">
+
+  <!-- ============================= HOME VIEW ============================= -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <p class="eyebrow">Type it. Track it. Level up!</p>
+      <h1>Practice typing the words you read <span class="accent">and</span> the code you write.</h1>
+      <p class="hero-sub">Pick a track below, clear short tasks, and watch your speed &amp; accuracy climb — one keystroke at a time.</p>
+    </div>
+
+    <div class="mode-grid">
+      <button class="mode-card mode-card--english" data-select-mode="english">
+        <span class="mode-card-icon">Aa</span>
+        <span class="mode-card-title">English Typing</span>
+        <span class="mode-card-desc">Sentences that grow from simple to complex. Build raw speed and clean accuracy.</span>
+        <span class="mode-card-cta">Start typing →</span>
+      </button>
+
+      <button class="mode-card mode-card--code" data-select-mode="code">
+        <span class="mode-card-icon">&lt;/&gt;</span>
+        <span class="mode-card-title">Code Typing</span>
+        <span class="mode-card-desc">Real HTML &amp; CSS snippets. Train your fingers on brackets, indents, and keywords.</span>
+        <span class="mode-card-cta">Start typing →</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================= LEVEL SELECT VIEW ========================== -->
+  <section class="view" id="view-levels" hidden>
+    <div class="view-header">
+      <button class="back-btn" data-nav="home">← Back</button>
+      <h2 id="levels-title">Tasks</h2>
+      <div class="mini-progress" id="levels-progress-chip">0%</div>
+    </div>
+    <p class="levels-hint">A timed challenge unlocks after every 3 tasks you complete.</p>
+    <div class="level-grid" id="level-grid"></div>
+  </section>
+
+  <!-- ============================ TYPING VIEW ============================= -->
+  <section class="view" id="view-typing" hidden>
+    <div class="view-header">
+      <button class="back-btn" data-nav="levels">← Tasks</button>
+      <h2 id="typing-task-label">Task</h2>
+      <span class="tier-chip" id="typing-tier-chip">Starter</span>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-box">
+        <span class="stat-value" id="stat-wpm">0</span>
+        <span class="stat-label">WPM</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value" id="stat-accuracy">100%</span>
+        <span class="stat-label" id="stat-accuracy-label">Accuracy</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value" id="stat-time">0.0s</span>
+        <span class="stat-label" id="stat-time-label">Time</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-value" id="stat-points">0</span>
+        <span class="stat-label">Points on offer</span>
+      </div>
+    </div>
+
+    <div class="type-stage">
+      <pre class="type-target" id="type-target" aria-hidden="true"></pre>
+      <textarea
+        id="type-input"
+        class="type-input-hidden"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+        aria-label="Typing input area"
+      ></textarea>
+    </div>
+
+    <div class="type-footer">
+      <span class="type-hint" id="type-hint">Click the text and start typing to begin.</span>
+      <button class="ghost-btn" id="reset-task-btn">Restart task</button>
+    </div>
+  </section>
+
+  <!-- ============================ RESULT MODAL ============================= -->
+  <div class="modal-backdrop" id="result-modal" hidden>
+    <div class="modal-card">
+      <p class="modal-eyebrow" id="modal-eyebrow">Task complete</p>
+      <h3 id="modal-title">Nice work!</h3>
+      <div class="modal-stats">
+        <div><span id="modal-wpm">0</span><small>WPM</small></div>
+        <div><span id="modal-accuracy">0%</span><small id="modal-accuracy-label">Accuracy</small></div>
+        <div><span id="modal-points">+0</span><small>Points</small></div>
+      </div>
+      <p class="modal-note" id="modal-note"></p>
+      <div class="modal-actions">
+        <button class="ghost-btn" id="modal-retry-btn">Try again</button>
+        <button class="primary-btn" id="modal-next-btn">Next task →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================== PROGRESS VIEW ============================ -->
+  <section class="view" id="view-progress" hidden>
+    <div class="view-header">
+      <button class="back-btn" data-nav="home">← Back</button>
+      <h2>Your Progress</h2>
+      <div></div>
+    </div>
+
+    <div class="progress-summary">
+      <div class="progress-ring-card">
+        <div class="ring" id="ring-english" style="--pct:0">
+          <span class="ring-value" id="ring-english-value">0%</span>
+        </div>
+        <p class="ring-label">English Typing</p>
+        <p class="ring-sub" id="ring-english-sub">0 / 0 points</p>
+      </div>
+      <div class="progress-ring-card">
+        <div class="ring ring--code" id="ring-code" style="--pct:0">
+          <span class="ring-value" id="ring-code-value">0%</span>
+        </div>
+        <p class="ring-label">Code Typing</p>
+        <p class="ring-sub" id="ring-code-sub">0 / 0 points</p>
+      </div>
+    </div>
+
+    <div class="progress-detail" id="progress-detail"></div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <span>Built for focused practice — no accounts, your progress lives in this browser.</span>
+  <button class="text-link" id="reset-all-btn">Reset all progress</button>
+</footer>
+
+<script src="typedata.js"></script>
+<script src="type.js"></script>
+</body>
+</html>
